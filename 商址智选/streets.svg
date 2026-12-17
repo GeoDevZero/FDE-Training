@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3200 2600">
+<defs>
+<pattern id="blocks" width="510" height="420" patternUnits="userSpaceOnUse">
+<rect width="510" height="420" fill="#fcfdff"/>
+<g fill="#e4ebf6"><rect x="11" y="12" width="264" height="196" rx="16"/><rect x="11" y="228" width="264" height="180" rx="15"/><rect x="297" y="12" width="201" height="396" rx="17"/></g>
+<g fill="#d4dfef"><path d="M32 41h168v42H80v96H32zM104 125h145v50H104zM42 268h200v42H42zM42 335h80v50H42zm112 0h88v50h-88zM321 42h153v82h-38V85H321zm0 110h130v45H321zM325 245h145v140H325z"/></g>
+</pattern>
+</defs>
+<rect width="3200" height="2600" fill="url(#blocks)" transform="rotate(-9 1600 1300) scale(1.4) translate(-340 -310)"/>
+<path fill="#c9e8dd" d="M148 0h865l-120 582-738 130zM520 1942l1026-182 100 840H400zM2630 545l600-172v590l-561 100z"/>
+<path fill="#b6dacb" d="M544 2450v-380l910-173 60 413zM651 0h303l-110 510-184-20z"/>
+<path stroke="#fff" stroke-width="42" fill="none" d="M0 924l1420-212L3200 471M1208 0l415 2600M0 1922l3200-521M0 2284l3200-541M200 0l440 2600M0 1340l884 18 762 104 1517-172M2110 0l459 2600"/>
+<path d="M0 1632L3200 1105M2434 0l423 2600" stroke="white" fill="none" stroke-width="108"/>
+<path d="M0 1632L3200 1105M2434 0l423 2600" stroke="#fce8bd" fill="none" stroke-width="58"/>
+<path d="M300 0L494 1120Q523 1500 802 1780L1760 2600" stroke="#fff" fill="none" stroke-width="54"/>
+<path d="M300 0L494 1120Q523 1500 802 1780L1760 2600" stroke="#9fb4cf" fill="none" stroke-width="24" stroke-dasharray="35 10"/>
+<g fill="#6c829c" font-family="Microsoft YaHei,sans-serif" font-size="66" text-anchor="middle" font-weight="bold">
+<text transform="translate(1580 1397) rotate(-9)">成 府 路</text>
+<text transform="translate(2620 1100) rotate(81)">学 院 路</text>
+<text x="1040" y="2080" fill="#588879">高校片区</text>
+<text x="958" y="722">五道口</text>
+</g></svg>

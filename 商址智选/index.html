@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>商址智选 · 五道口咖啡店选址</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="pin.svg">
+<script src="app.js" defer></script>
+<script src="report.js" defer></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="shop" viewBox="0 0 24 24"><path d="M4 11v10h16V11M2 8l2-5h16l2 5v1a3.33 3.33 0 0 1-6.67 0 3.33 3.33 0 0 1-6.66 0A3.33 3.33 0 0 1 2 9ZM8.67 9l1-6m5.66 6-1-6M9 21v-6h6v6"/></symbol>
+ <symbol id="train" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="17" rx="4"/><path d="M4 12h16M12 5v7M4 6h16M8 19l-3 3m11-3 3 3M8 15.5h.1m7.8 0h.1"/></symbol>
+ <symbol id="coffee" viewBox="0 0 24 24"><path d="M3 9h14v4a7 7 0 0 1-14 0zm14 1h2a3 3 0 0 1 0 6h-2M2 21h18M6 3v2m4-3v3m4-2v2"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<header><div class="wrap top">
+ <a href="#home" class="brand"><img src="pin.svg" width="35" height="39" alt="">商址智选</a>
+ <nav aria-label="主导航"><a href="#home">首页</a><a href="#map">产品</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section id="home">
+ <div class="hero"><div class="wrap lead">
+  <div class="kicker"><i></i>北京五道口 · 咖啡店选址</div>
+  <h1>三间店铺，<br><em>先看哪间？</em></h1>
+  <p class="intro">月租预算 2 万元，在地图上比较三处铺位。<br><span>选出值得优先实地考察的一间。</span></p>
+  <img class="art" src="cafe.svg" alt="五道口街角咖啡店与地图定位标记">
+  <a class="primary start" href="#map">体验选址<svg><use href="#arrow"/></svg></a>
+ </div></div>
+ <div class="wrap features">
+ <h2>能比较什么？</h2>
+ <div class="feature-grid">
+  <div><svg><use href="#shop"/></svg><div><h3>商铺月租</h3><p>对照预算，排除超支铺位</p></div></div>
+  <div><svg><use href="#train"/></svg><div><h3>校门与地铁口距离</h3><p>比较到最近校门和地铁口的直线距离</p></div></div>
+  <div><svg><use href="#coffee"/></svg><div><h3>周边咖啡店数量</h3><p>查看半径 500 米内的同类门店</p></div></div>
+ </div>
+ </div>
+</section>
+<section id="map" class="wrap page" hidden>
+ <div class="kicker"><i></i>北京五道口 · 咖啡店选址</div>
+ <div class="heading"><h1>选择候选铺位</h1><span>月租预算 <b>20,000 元</b></span></div>
+ <div class="workspace">
+  <div id="choices" aria-label="候选铺位" role="group"></div>
+  <div class="mapbox" aria-label="五道口模拟商圈，点击标记切换铺位">
+   <div id="plane"><img src="streets.svg" alt="" draggable="false"><div id="ring"><span>500 米</span></div><div id="dots"></div><div id="markers"></div></div>
+   <div class="mapnote">模拟街区示意图</div>
+   <button id="zoom" type="button">放大选区</button>
+  </div>
+  <div class="panel" id="detail" aria-live="polite"></div>
+  <a class="primary compare" href="#result">对比三间店铺<svg><use href="#arrow"/></svg></a>
+ </div>
+ <p class="hint">选择铺位或点击地图标记，查看周边 500 米内的咖啡店。距离均为直线距离。</p>
+</section>
+<section id="result" class="wrap page" hidden>
+ <div class="kicker"><i></i>北京五道口 · 咖啡店选址</div>
+ <div class="heading"><h1>铺位对比</h1><span>月租预算 <b>20,000 元</b></span></div>
+ <div class="summary"><div id="comparison"></div><div id="recommendation"></div></div>
+ <details id="rules"><summary>评分规则与各项数据</summary><div id="breakdown"></div></details>
+ <div class="actions"><a href="#map" class="secondary"><svg><use href="#arrow"/></svg>返回地图</a><a class="primary" href="GeoSite-report.pdf" download="商址智选-五道口铺位对比报告.pdf"><svg><use href="#down"/></svg>下载对比报告</a></div>
+ <div class="printNote">实地考察建议</div><p class="printNote">优先核对铺位租约、门前分时段客流与实际步行路线，再决定是否承租。</p>
+</section>
+</main>
+<footer>模拟数据 · 仅供演示</footer>
+</body></html>

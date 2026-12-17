@@ -1,0 +1,67 @@
+<svg viewBox="0 0 700 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="glass" x2="0.5" y2="1"><stop stop-color="#a6caff"/><stop offset="1" stop-color="#ecf5ff"/></linearGradient>
+ <linearGradient id="roof"><stop stop-color="#1754fa"/><stop offset="1" stop-color="#4c8aff"/></linearGradient>
+ <pattern id="windows" width="21" height="24" patternUnits="userSpaceOnUse"><path d="M3 5h10v13H3z" fill="#cbdeff"/></pattern>
+ <pattern id="tile" width="39" height="22" patternUnits="userSpaceOnUse"><path d="M0 0h39M0 11h39M13 0v11m19 0v11" stroke="#bdd4f5"/></pattern>
+ <g id="tree" stroke="#153867" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+ <path fill="#deedff" d="M-1 2c-23 21-70 4-55-37-25-21-13-56 7-60-3-24 14-35 25-35-6-55 57-57 57-3 22 7 27 33 22 48 36 19 20 67 0 68C51 16 16 22-1 2Z"/>
+ <path fill="#a5c9ff" stroke="none" d="M-54-35Q-30-4-8-29Q28-12 37-45Q76-62 55-83Q90-62 53-18Q42 28-1 0Q-43 24-54-35Z"/>
+ <path d="M0-125V87M0-52l-32-34M0-19l37-33M0-77l18-21m-18 82-39-24"/>
+ </g>
+ <g id="pot" stroke="#142f55" stroke-width="2" stroke-linejoin="round">
+ <path d="M1 0Q-52-72-5-25Q-12-93 6-30Q42-79 20-25Q53-50 14 0" fill="#87b6ff"/>
+ <path d="M-15-7H31L25 34H-9Z" fill="white"/><path d="M-15 0H30"/>
+ </g>
+ <g id="stripe"><path d="M0 0h35L29 47v6a17.5 12 0 0 1-35 0v-6Z" fill="#245dff"/><path d="M-6 47h35" stroke="#123775"/></g>
+ <g id="bulb"><path d="M0 0v53"/><path d="M-13 62Q0 31 13 62Z" fill="#113875"/><path d="M-6 64q6 12 12 0" fill="white"/></g>
+</defs>
+<g stroke="#c4dbfa" fill="#edf5ff" stroke-width="1.6">
+ <path d="M4 413V269h52V101h74v103h51v-41h34v252M465 417V178h49v-58h36v-19h39v19h27v123h48v76h23v98"/>
+ <path d="M65 115h56v161H65zM524 130h82v184h-82zM624 252h35v127h-35z" fill="url(#windows)" stroke="none"/>
+ <path d="M104 101V70M578 100V64M160 201V119h27v45M24 252h29m571-20h26m-214-60V91h33v86"/>
+ <path fill="white" d="M45 62q0-13 18-13 17-42 55-6 19-10 27 12 23-3 23 7ZM479 63q2-13 19-12 20-28 43 0 19 0 19 12Z"/>
+</g>
+<path d="M112 69c116 14 41 124 169 95M389 66c139-1 99 115 233 122" stroke="#679bff" stroke-dasharray="6 8" stroke-width="2"/>
+<g stroke="#152f58" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M12 430h678m-503 20h251m20 0h104m-516-7h66m457 31h57M43 468h221" stroke="#6895ce" stroke-width="2"/>
+ <path d="M86 431h533v10H86z" fill="white"/><path d="M17 429q-11-36 29-37 6-38 45-22 19-22 41 9 46-14 41 48m375 1q0-66 41-41 21-38 54-4 49-3 34 46" fill="#accfff"/>
+ <use href="#tree" transform="translate(618 343) scale(.98)"/>
+ <path d="M142 151h402l30 18v262H141Z" fill="#b8d5ff"/>
+ <path d="M141 153h405v278H141z" fill="white"/>
+ <path d="M141 153h405v278H141z" fill="url(#tile)"/>
+ <path d="M132 136h424l26 16v13h-26v-13H132Z" fill="#9dc2ff"/>
+ <path d="M132 136h424v17H132zM152 163h381v54H152z" fill="white"/>
+ <path d="M163 263h219v152H163zM406 263h114v167H406z" fill="#eff6ff"/>
+ <path d="M171 272h203v124H171zM415 277h96v144H415z" fill="url(#glass)"/>
+ <path d="M216 279l-40 70m76-70-69 109m137-90-56 96m224-103-67 113" stroke="white" stroke-width="9" opacity=".85"/>
+ <path d="M238 270v127m67-127v127M157 398h231v12H157z" fill="#fff"/>
+ <use href="#bulb" x="210" y="266"/><use href="#bulb" x="274" y="266"/><use href="#bulb" x="337" y="266"/>
+ <path d="M177 374h192m-186 5h181M203 380v16m146-16v16" stroke-width="3"/>
+ <path d="M193 357h21v15h-21zM215 360q13 0 1 8" fill="white"/>
+ <path d="M433 348v19m27-86v17" stroke-width="4"/>
+ <rect x="430" y="298" width="60" height="27" rx="3" fill="white"/>
+ <path d="M459 398h51M144 417h243M399 429h130" stroke-width="4"/>
+ <path d="M138 219h420l-6 47v6a17.5 12 0 0 1-35 0 17.5 12 0 0 1-35 0 17.5 12 0 0 1-35 0 17.5 12 0 0 1-35 0 17.5 12 0 0 1-35 0 17.5 12 0 0 1-35 0 17.5 12 0 0 1-35 0 17.5 12 0 0 1-35 0 17.5 12 0 0 1-35 0 17.5 12 0 0 1-35 0 17.5 12 0 0 1-35 0 17.5 12 0 0 1-35 0v-6Z" fill="white"/>
+ <path d="M132 266h420"/>
+ <g transform="translate(138 219)" stroke-width="2">
+  <use href="#stripe"/><use href="#stripe" x="70"/><use href="#stripe" x="140"/><use href="#stripe" x="210"/><use href="#stripe" x="280"/><use href="#stripe" x="350"/>
+ </g>
+ <path d="M559 219l17 45v12h-24v-10Z" fill="#194fcc"/>
+ <path d="M546 189h74v11h-74" fill="#fff"/>
+ <circle cx="601" cy="226" r="28" fill="#2058ef"/>
+ <path d="M588 222h20v7q-10 15-20 0Zm20 2q10 0 0 7m-15-18v4m6-5v5m6-4v4" stroke="white" stroke-width="2"/>
+ <use href="#tree" transform="translate(97 330) scale(1.15)"/>
+ <use href="#pot" transform="translate(154 407) scale(1.1)"/><use href="#pot" transform="translate(541 407) scale(1.15)"/>
+ <path d="M283 453l16-76h55l20 76h-11l-12-43-7 43Z" fill="white"/><path d="M291 444l12-60h44l-11 60Z" fill="#245eff"/>
+ <path d="M307 402h19q0 17-11 17t-8-17zm19 1q10 0-1 8m-22 17h25" stroke="white" stroke-width="2"/>
+ <path d="M98 467v-32m-21 13h42m392 24v-18m-10 9h20" stroke="#2775fc" stroke-width="3"/>
+</g>
+<g fill="#0b2755" font-family="Microsoft YaHei, sans-serif" font-weight="bold" text-anchor="middle">
+ <text x="344" y="201" font-size="28" letter-spacing="4">五道口咖啡</text>
+ <text x="460" y="317" font-family="Arial" font-size="15">OPEN</text>
+</g>
+<path d="M341 128C327 110 294 76 294 54a47 47 0 1 1 94 0c0 24-34 59-47 74" fill="url(#roof)" stroke="white" stroke-width="4"/>
+<circle cx="341" cy="54" r="18" fill="white"/><ellipse cx="341" cy="131" rx="24" ry="3.5" fill="#1b5cff" opacity=".4"/>
+<path d="M230 45v27m-13-13h27m211 29v28m-14-14h28" stroke="#307bff" stroke-width="3" stroke-linecap="round"/>
+</svg>
