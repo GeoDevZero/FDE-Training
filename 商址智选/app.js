@@ -55,7 +55,7 @@ function showSite(){
   document.querySelectorAll('[data-site]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.site===s.id));
   el('ring').style.cssText=loc(s.x-radius,s.y-radius)+';width:'+radius*2+'px;height:'+radius*2+'px';
   el('dots').innerHTML=cafes.map(p=>`<span class="dot ${s.nearby.includes(p)?'near':''}" style="${loc(...p)}">${icon('coffee')}</span>`).join('');
-  el('detail').innerHTML=`<div class="panel-title"><h2>${s.id} 铺 <small>${s.name}</small></h2><strong class="${s.score===null?'warn':''}">${money(s.rent)} <small>元/月</small></strong></div>
+  el('detail').innerHTML=`<div class="panel-title"><h2>${s.id} 铺 <small>${s.name}</small></h2><strong class="${s.score===null?'warn':''}">${money(s.rent)} <small>元/月</small><button class="tag" data-api="01" aria-label="接口 01 铺位与租金">01</button></strong></div>
     <dl>${rules.map(r=>`<div><dt>${r.label}</dt><dd>${s[r.key]} ${r.unit}</dd></div>`).join('')}</dl>
     <div class="panel-score">选址评分<b class="${s.score===null?'warn':''}">${score(s)}</b></div>`;
   fitMap();
@@ -67,7 +67,25 @@ el('zoom').onclick=()=>{
 };
 new ResizeObserver(fitMap).observe(el('plane').parentElement);
 
+// 仅展示接口方案，不发送请求。下载按钮与接口说明按钮相互独立。
+const apiNotes={
+  '01':['铺位与租金','GET /api/stores','按商圈查询在租铺位，返回位置、月租和更新时间。当前展示三处模拟铺位。'],
+  '02':['周边门店查询','GET /api/nearby','传入铺位坐标和 500 米半径，查询咖啡店位置和数量。当前由浏览器根据模拟点位计算。'],
+  '03':['个性化报告','POST /api/report','提交铺位编号和预算，由服务端生成本次对比报告。当前下载的是固定 PDF 样例。']
+};
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-api]');
+  if(!button)return;
+  const [title,endpoint,text]=apiNotes[button.dataset.api];
+  el('apiTitle').textContent=button.dataset.api+'　'+title;
+  el('endpoint').textContent=endpoint;
+  el('apiText').textContent=text;
+  el('api').showModal();
+});
 function showResults(){
+  const cheaper=eligible.find(s=>best.length===1 && s.rent<best[0].rent && s.count>rules[2].max);
+  el('insight').hidden=!cheaper;
+  if(cheaper)el('insight').textContent=`${cheaper.id} 铺比 ${best[0].id} 铺每月便宜 ${money(best[0].rent-cheaper.rent)} 元，但周边有 ${cheaper.count} 家咖啡店，超过 ${rules[2].max} 家的筛选上限。`;
   el('comparison').innerHTML=`<table aria-label="三处铺位租金及评分">
     <thead><tr><th>铺位</th><th>月租（元）</th><th>得分</th></tr></thead>
     <tbody>${sites.map(s=>`<tr class="${best.includes(s)?'winner':''}"><th>${s.id} 铺</th><td>${money(s.rent)}</td><td class="${s.score===null?'warn':''}">${score(s)}</td></tr>`).join('')}</tbody></table>`;
@@ -78,6 +96,7 @@ function showResults(){
   <p>距离按直线计算，周边咖啡店按半径 500 米统计。评分仅反映本次选址偏好，不代表实际经营收益。</p>`;
 }
 function route(){
+  if(el('api').open)el('api').close();
   const id=['map','result'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
   document.querySelectorAll('main > section').forEach(s=>s.hidden=s.id!==id);
   document.querySelectorAll('nav a').forEach(a=>{

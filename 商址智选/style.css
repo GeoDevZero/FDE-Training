@@ -183,3 +183,56 @@ div.printNote{font-weight:bold;margin:12px 0}
 p.printNote{font-size:14px}
 footer{margin-top:20px}
 }
+
+/* 选址对比与接口说明 */
+@media screen{
+ :root{--blue:#1756e9;--ink:#0c2446}
+ body{background:#f6f8fc}
+ header,footer,.panel,details,#recommendation,#comparison,.secondary{background:white}
+ .panel-title strong{display:flex;align-items:center;gap:5px}
+ .tag{display:inline-grid;place-items:center;width:28px;height:28px;color:white;border-radius:50%;background:#c4470c;font:bold 13px Arial;box-shadow:0 0 0 2px white,0 3px 9px #66220035;padding:0;z-index:5}
+ .tag:hover{background:#983000}
+ .mapbox .tag{position:absolute;bottom:14px;right:14px}
+ .download{position:relative}
+ .download .primary{padding-right:58px}
+ .download .tag{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+ #recommendation h2{background:#103777;color:white}
+ .insight{color:#294b73;font-size:15px;background:#e6f0ff;padding:15px 19px;border-radius:12px;line-height:1.6;margin-top:20px}
+ .primary{background:linear-gradient(100deg,#0b45db,#206bff);box-shadow:0 6px 14px #174ec02b;border-radius:13px}
+ .primary:hover{background:#103fcf}
+ dialog{color:var(--ink);width:min(400px,90vw);border:none;border-radius:18px;padding:25px}
+ dialog::backdrop{background:#06173380}
+ dialog small{color:#af420a;font-weight:bold}
+ dialog h2{margin:10px 0}
+ dialog button{float:right;font-size:24px;width:36px;line-height:34px;border-radius:50%;background:#eef4ff}
+ dialog code{display:block;color:#174ab9;background:#eef4ff;padding:12px;border-radius:9px;margin:13px 0}
+ dialog p{line-height:1.8}
+}
+@media screen and (max-width:760px){
+
+ :root{--blue:#1756e9;--ink:#0c2446}body{background:#f6f8fc}header,footer{background:white}.top{height:64px}.brand{font-weight:800}
+ .hero{background:radial-gradient(ellipse at 70% 60%,#cfebff,transparent 65%),linear-gradient(#fff,#e8f3ff)}
+ .lead{padding:29px 0 23px}.lead h1{font-size:39px;line-height:1.16;margin:14px 0;letter-spacing:0}.lead h1 br{display:block}.intro{font-size:15px}
+ .art{width:100%;height:239px;margin:10px auto 12px}.primary{background:linear-gradient(100deg,#0b45db,#206bff);box-shadow:0 6px 14px #174ec02b;border-radius:13px}
+ .features{padding:19px 0}.features h2{font-size:18px}.feature-grid{display:grid;grid-template-columns:1fr 1.4fr 1.1fr;gap:0}.feature-grid>div,.feature-grid>div+div{flex-direction:column;border:0;gap:8px;padding:6px 0}.feature-grid svg{background:#e5edff;width:43px;height:43px;padding:9px;border-radius:14px}.feature-grid h3{font-size:13px;font-weight:600}
+ .panel,details,#recommendation,#comparison,.secondary{background:white}.panel-title{background:#fff}.panel-title strong{display:flex;align-items:center;gap:4px}
+ .heading h1{font-size:22px}.heading span{font-size:12px}.page{padding:18px 0 10px}.heading b{font-size:14px}
+ #choices{background:#e4eaf5}.mapbox{height:clamp(230px,67vw,340px)}.hint{font-size:12px;margin-top:10px}
+ .panel-score,dl>div{padding:8px 14px}.tag{display:inline-grid;place-items:center;width:25px;height:25px;color:white;border-radius:50%;background:#cf4c10;font:bold 13px Arial;box-shadow:0 0 0 2px white,0 3px 9px #66220035;z-index:5}
+ .panel-title .tag{margin-left:6px}.mapbox .tag{position:absolute;bottom:14px;right:14px}.actions .tag{position:absolute;right:16px}
+ #result .summary{gap:17px}#result td,#result th{padding:13px 5px}#recommendation h2{background:#103777;color:white;padding:15px 17px}#recommendation li{padding:12px 0}
+ #result .actions{display:grid;grid-template-columns:1fr 1.7fr;margin-top:18px}.actions a{padding:0 5px;font-size:15px;gap:4px}.actions .primary{padding-right:34px}.actions .tag{right:9px}
+ .insight{color:#436287;font-size:14px;background:#ebf2ff;padding:13px 16px;border-radius:11px;line-height:1.6;margin:14px 0}
+ footer{padding:11px 0}#map .mapnote{font-size:11px}
+ 
+ .tag{background:#bf400a;padding:0;width:28px;height:28px}
+ .actions .primary{width:100%}
+}
+@media screen and (max-width:360px){
+ #result .actions{grid-template-columns:1fr}
+ .feature-grid h3{font-size:11px}
+ .panel-title{padding:9px}
+ .panel-title h2 small{display:none}
+ .intro{font-size:13px}
+}
+@media print{.tag,.insight{display:none}}

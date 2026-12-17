@@ -190,6 +190,59 @@ div.printNote{font-weight:bold;margin:12px 0}
 p.printNote{font-size:14px}
 footer{margin-top:20px}
 }
+
+/* 选址对比与接口说明 */
+@media screen{
+ :root{--blue:#1756e9;--ink:#0c2446}
+ body{background:#f6f8fc}
+ header,footer,.panel,details,#recommendation,#comparison,.secondary{background:white}
+ .panel-title strong{display:flex;align-items:center;gap:5px}
+ .tag{display:inline-grid;place-items:center;width:28px;height:28px;color:white;border-radius:50%;background:#c4470c;font:bold 13px Arial;box-shadow:0 0 0 2px white,0 3px 9px #66220035;padding:0;z-index:5}
+ .tag:hover{background:#983000}
+ .mapbox .tag{position:absolute;bottom:14px;right:14px}
+ .download{position:relative}
+ .download .primary{padding-right:58px}
+ .download .tag{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+ #recommendation h2{background:#103777;color:white}
+ .insight{color:#294b73;font-size:15px;background:#e6f0ff;padding:15px 19px;border-radius:12px;line-height:1.6;margin-top:20px}
+ .primary{background:linear-gradient(100deg,#0b45db,#206bff);box-shadow:0 6px 14px #174ec02b;border-radius:13px}
+ .primary:hover{background:#103fcf}
+ dialog{color:var(--ink);width:min(400px,90vw);border:none;border-radius:18px;padding:25px}
+ dialog::backdrop{background:#06173380}
+ dialog small{color:#af420a;font-weight:bold}
+ dialog h2{margin:10px 0}
+ dialog button{float:right;font-size:24px;width:36px;line-height:34px;border-radius:50%;background:#eef4ff}
+ dialog code{display:block;color:#174ab9;background:#eef4ff;padding:12px;border-radius:9px;margin:13px 0}
+ dialog p{line-height:1.8}
+}
+@media screen and (max-width:760px){
+
+ :root{--blue:#1756e9;--ink:#0c2446}body{background:#f6f8fc}header,footer{background:white}.top{height:64px}.brand{font-weight:800}
+ .hero{background:radial-gradient(ellipse at 70% 60%,#cfebff,transparent 65%),linear-gradient(#fff,#e8f3ff)}
+ .lead{padding:29px 0 23px}.lead h1{font-size:39px;line-height:1.16;margin:14px 0;letter-spacing:0}.lead h1 br{display:block}.intro{font-size:15px}
+ .art{width:100%;height:239px;margin:10px auto 12px}.primary{background:linear-gradient(100deg,#0b45db,#206bff);box-shadow:0 6px 14px #174ec02b;border-radius:13px}
+ .features{padding:19px 0}.features h2{font-size:18px}.feature-grid{display:grid;grid-template-columns:1fr 1.4fr 1.1fr;gap:0}.feature-grid>div,.feature-grid>div+div{flex-direction:column;border:0;gap:8px;padding:6px 0}.feature-grid svg{background:#e5edff;width:43px;height:43px;padding:9px;border-radius:14px}.feature-grid h3{font-size:13px;font-weight:600}
+ .panel,details,#recommendation,#comparison,.secondary{background:white}.panel-title{background:#fff}.panel-title strong{display:flex;align-items:center;gap:4px}
+ .heading h1{font-size:22px}.heading span{font-size:12px}.page{padding:18px 0 10px}.heading b{font-size:14px}
+ #choices{background:#e4eaf5}.mapbox{height:clamp(230px,67vw,340px)}.hint{font-size:12px;margin-top:10px}
+ .panel-score,dl>div{padding:8px 14px}.tag{display:inline-grid;place-items:center;width:25px;height:25px;color:white;border-radius:50%;background:#cf4c10;font:bold 13px Arial;box-shadow:0 0 0 2px white,0 3px 9px #66220035;z-index:5}
+ .panel-title .tag{margin-left:6px}.mapbox .tag{position:absolute;bottom:14px;right:14px}.actions .tag{position:absolute;right:16px}
+ #result .summary{gap:17px}#result td,#result th{padding:13px 5px}#recommendation h2{background:#103777;color:white;padding:15px 17px}#recommendation li{padding:12px 0}
+ #result .actions{display:grid;grid-template-columns:1fr 1.7fr;margin-top:18px}.actions a{padding:0 5px;font-size:15px;gap:4px}.actions .primary{padding-right:34px}.actions .tag{right:9px}
+ .insight{color:#436287;font-size:14px;background:#ebf2ff;padding:13px 16px;border-radius:11px;line-height:1.6;margin:14px 0}
+ footer{padding:11px 0}#map .mapnote{font-size:11px}
+ 
+ .tag{background:#bf400a;padding:0;width:28px;height:28px}
+ .actions .primary{width:100%}
+}
+@media screen and (max-width:360px){
+ #result .actions{grid-template-columns:1fr}
+ .feature-grid h3{font-size:11px}
+ .panel-title{padding:9px}
+ .panel-title h2 small{display:none}
+ .intro{font-size:13px}
+}
+@media print{.tag,.insight{display:none}}
 </style>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0NiI+PHBhdGggZmlsbD0iIzE3NTRmYSIgZD0iTTIwIDQ1QzE0IDM4IDIgMjcgMiAxOWExOCAxOCAwIDEgMSAzNiAwYzAgOC0xMiAxOS0xOCAyNloiLz48Y2lyY2xlIGZpbGw9IndoaXRlIiBjeD0iMjAiIGN5PSIxOSIgcj0iOCIvPjwvc3ZnPgo=">
 
@@ -233,23 +286,29 @@ footer{margin-top:20px}
   <div id="choices" aria-label="候选铺位" role="group"></div>
   <div class="mapbox" aria-label="五道口模拟商圈，点击标记切换铺位">
    <div id="plane"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAwIDI2MDAiPgo8ZGVmcz4KPHBhdHRlcm4gaWQ9ImJsb2NrcyIgd2lkdGg9IjUxMCIgaGVpZ2h0PSI0MjAiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiPgo8cmVjdCB3aWR0aD0iNTEwIiBoZWlnaHQ9IjQyMCIgZmlsbD0iI2ZjZmRmZiIvPgo8ZyBmaWxsPSIjZTRlYmY2Ij48cmVjdCB4PSIxMSIgeT0iMTIiIHdpZHRoPSIyNjQiIGhlaWdodD0iMTk2IiByeD0iMTYiLz48cmVjdCB4PSIxMSIgeT0iMjI4IiB3aWR0aD0iMjY0IiBoZWlnaHQ9IjE4MCIgcng9IjE1Ii8+PHJlY3QgeD0iMjk3IiB5PSIxMiIgd2lkdGg9IjIwMSIgaGVpZ2h0PSIzOTYiIHJ4PSIxNyIvPjwvZz4KPGcgZmlsbD0iI2Q0ZGZlZiI+PHBhdGggZD0iTTMyIDQxaDE2OHY0Mkg4MHY5NkgzMnpNMTA0IDEyNWgxNDV2NTBIMTA0ek00MiAyNjhoMjAwdjQySDQyek00MiAzMzVoODB2NTBINDJ6bTExMiAwaDg4djUwaC04OHpNMzIxIDQyaDE1M3Y4MmgtMzhWODVIMzIxem0wIDExMGgxMzB2NDVIMzIxek0zMjUgMjQ1aDE0NXYxNDBIMzI1eiIvPjwvZz4KPC9wYXR0ZXJuPgo8L2RlZnM+CjxyZWN0IHdpZHRoPSIzMjAwIiBoZWlnaHQ9IjI2MDAiIGZpbGw9InVybCgjYmxvY2tzKSIgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTYwMCAxMzAwKSBzY2FsZSgxLjQpIHRyYW5zbGF0ZSgtMzQwIC0zMTApIi8+CjxwYXRoIGZpbGw9IiNjOWU4ZGQiIGQ9Ik0xNDggMGg4NjVsLTEyMCA1ODItNzM4IDEzMHpNNTIwIDE5NDJsMTAyNi0xODIgMTAwIDg0MEg0MDB6TTI2MzAgNTQ1bDYwMC0xNzJ2NTkwbC01NjEgMTAweiIvPgo8cGF0aCBmaWxsPSIjYjZkYWNiIiBkPSJNNTQ0IDI0NTB2LTM4MGw5MTAtMTczIDYwIDQxM3pNNjUxIDBoMzAzbC0xMTAgNTEwLTE4NC0yMHoiLz4KPHBhdGggc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQyIiBmaWxsPSJub25lIiBkPSJNMCA5MjRsMTQyMC0yMTJMMzIwMCA0NzFNMTIwOCAwbDQxNSAyNjAwTTAgMTkyMmwzMjAwLTUyMU0wIDIyODRsMzIwMC01NDFNMjAwIDBsNDQwIDI2MDBNMCAxMzQwbDg4NCAxOCA3NjIgMTA0IDE1MTctMTcyTTIxMTAgMGw0NTkgMjYwMCIvPgo8cGF0aCBkPSJNMCAxNjMyTDMyMDAgMTEwNU0yNDM0IDBsNDIzIDI2MDAiIHN0cm9rZT0id2hpdGUiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMTA4Ii8+CjxwYXRoIGQ9Ik0wIDE2MzJMMzIwMCAxMTA1TTI0MzQgMGw0MjMgMjYwMCIgc3Ryb2tlPSIjZmNlOGJkIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjU4Ii8+CjxwYXRoIGQ9Ik0zMDAgMEw0OTQgMTEyMFE1MjMgMTUwMCA4MDIgMTc4MEwxNzYwIDI2MDAiIHN0cm9rZT0iI2ZmZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI1NCIvPgo8cGF0aCBkPSJNMzAwIDBMNDk0IDExMjBRNTIzIDE1MDAgODAyIDE3ODBMMTc2MCAyNjAwIiBzdHJva2U9IiM5ZmI0Y2YiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMjQiIHN0cm9rZS1kYXNoYXJyYXk9IjM1IDEwIi8+CjxnIGZpbGw9IiM2YzgyOWMiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSI2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9ImJvbGQiPgo8dGV4dCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTgwIDEzOTcpIHJvdGF0ZSgtOSkiPuaIkCDlupwg6LevPC90ZXh0Pgo8dGV4dCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNjIwIDExMDApIHJvdGF0ZSg4MSkiPuWtpiDpmaIg6LevPC90ZXh0Pgo8dGV4dCB4PSIxMDQwIiB5PSIyMDgwIiBmaWxsPSIjNTg4ODc5Ij7pq5jmoKHniYfljLo8L3RleHQ+Cjx0ZXh0IHg9Ijk1OCIgeT0iNzIyIj7kupTpgZPlj6M8L3RleHQ+CjwvZz48L3N2Zz4K" alt="" draggable="false"><div id="ring"><span>500 米</span></div><div id="dots"></div><div id="markers"></div></div>
-   <div class="mapnote">模拟街区示意图</div>
+   <button class="tag" data-api="02" aria-label="接口 02 周边门店查询">02</button><div class="mapnote">模拟街区示意图</div>
    <button id="zoom" type="button">放大选区</button>
   </div>
   <div class="panel" id="detail" aria-live="polite"></div>
   <a class="primary compare" href="#result">对比三间店铺<svg><use href="#arrow"/></svg></a>
  </div>
- <p class="hint">选择铺位或点击地图标记，查看周边 500 米内的咖啡店。距离均为直线距离。</p>
+ <p class="hint">点击橙色编号查看拟接入的后端接口。距离均为直线距离。</p>
 </section>
 <section id="result" class="wrap page" hidden>
  <div class="kicker"><i></i>北京五道口 · 咖啡店选址</div>
  <div class="heading"><h1>铺位对比</h1><span>月租预算 <b>20,000 元</b></span></div>
  <div class="summary"><div id="comparison"></div><div id="recommendation"></div></div>
+ <p id="insight" class="insight"></p>
  <details id="rules"><summary>评分规则与各项数据</summary><div id="breakdown"></div></details>
- <div class="actions"><a href="#map" class="secondary"><svg><use href="#arrow"/></svg>返回地图</a><a class="primary" href="GeoSite-report.pdf" download="商址智选-五道口铺位对比报告.pdf"><svg><use href="#down"/></svg>下载对比报告</a></div>
+ <div class="actions"><a href="#map" class="secondary"><svg><use href="#arrow"/></svg>返回地图</a><div class="download"><a class="primary" href="GeoSite-report.pdf" download="商址智选-五道口铺位对比报告.pdf"><svg><use href="#down"/></svg>下载对比报告</a><button class="tag" data-api="03" aria-label="接口 03 个性化报告">03</button></div></div>
  <div class="printNote">实地考察建议</div><p class="printNote">优先核对铺位租约、门前分时段客流与实际步行路线，再决定是否承租。</p>
 </section>
 </main>
+<dialog id="api" aria-labelledby="apiTitle">
+ <form method="dialog"><button aria-label="关闭说明">×</button></form>
+ <small>后端接口规划 · 尚未接入</small>
+ <h2 id="apiTitle"></h2><code id="endpoint"></code><p id="apiText"></p>
+</dialog>
 <footer>模拟数据 · 仅供演示</footer>
 <script>'use strict';
 // 教学示例。以米为单位的局部平面坐标，用于示意图，不对应真实门店。
@@ -308,7 +367,7 @@ function showSite(){
   document.querySelectorAll('[data-site]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.site===s.id));
   el('ring').style.cssText=loc(s.x-radius,s.y-radius)+';width:'+radius*2+'px;height:'+radius*2+'px';
   el('dots').innerHTML=cafes.map(p=>`<span class="dot ${s.nearby.includes(p)?'near':''}" style="${loc(...p)}">${icon('coffee')}</span>`).join('');
-  el('detail').innerHTML=`<div class="panel-title"><h2>${s.id} 铺 <small>${s.name}</small></h2><strong class="${s.score===null?'warn':''}">${money(s.rent)} <small>元/月</small></strong></div>
+  el('detail').innerHTML=`<div class="panel-title"><h2>${s.id} 铺 <small>${s.name}</small></h2><strong class="${s.score===null?'warn':''}">${money(s.rent)} <small>元/月</small><button class="tag" data-api="01" aria-label="接口 01 铺位与租金">01</button></strong></div>
     <dl>${rules.map(r=>`<div><dt>${r.label}</dt><dd>${s[r.key]} ${r.unit}</dd></div>`).join('')}</dl>
     <div class="panel-score">选址评分<b class="${s.score===null?'warn':''}">${score(s)}</b></div>`;
   fitMap();
@@ -320,7 +379,25 @@ el('zoom').onclick=()=>{
 };
 new ResizeObserver(fitMap).observe(el('plane').parentElement);
 
+// 仅展示接口方案，不发送请求。下载按钮与接口说明按钮相互独立。
+const apiNotes={
+  '01':['铺位与租金','GET /api/stores','按商圈查询在租铺位，返回位置、月租和更新时间。当前展示三处模拟铺位。'],
+  '02':['周边门店查询','GET /api/nearby','传入铺位坐标和 500 米半径，查询咖啡店位置和数量。当前由浏览器根据模拟点位计算。'],
+  '03':['个性化报告','POST /api/report','提交铺位编号和预算，由服务端生成本次对比报告。当前下载的是固定 PDF 样例。']
+};
+document.addEventListener('click',event=>{
+  const button=event.target.closest('[data-api]');
+  if(!button)return;
+  const [title,endpoint,text]=apiNotes[button.dataset.api];
+  el('apiTitle').textContent=button.dataset.api+'　'+title;
+  el('endpoint').textContent=endpoint;
+  el('apiText').textContent=text;
+  el('api').showModal();
+});
 function showResults(){
+  const cheaper=eligible.find(s=>best.length===1 && s.rent<best[0].rent && s.count>rules[2].max);
+  el('insight').hidden=!cheaper;
+  if(cheaper)el('insight').textContent=`${cheaper.id} 铺比 ${best[0].id} 铺每月便宜 ${money(best[0].rent-cheaper.rent)} 元，但周边有 ${cheaper.count} 家咖啡店，超过 ${rules[2].max} 家的筛选上限。`;
   el('comparison').innerHTML=`<table aria-label="三处铺位租金及评分">
     <thead><tr><th>铺位</th><th>月租（元）</th><th>得分</th></tr></thead>
     <tbody>${sites.map(s=>`<tr class="${best.includes(s)?'winner':''}"><th>${s.id} 铺</th><td>${money(s.rent)}</td><td class="${s.score===null?'warn':''}">${score(s)}</td></tr>`).join('')}</tbody></table>`;
@@ -331,6 +408,7 @@ function showResults(){
   <p>距离按直线计算，周边咖啡店按半径 500 米统计。评分仅反映本次选址偏好，不代表实际经营收益。</p>`;
 }
 function route(){
+  if(el('api').open)el('api').close();
   const id=['map','result'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
   document.querySelectorAll('main > section').forEach(s=>s.hidden=s.id!==id);
   document.querySelectorAll('nav a').forEach(a=>{

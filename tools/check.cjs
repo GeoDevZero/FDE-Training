@@ -17,7 +17,15 @@ const { chromium }=require("playwright"), path=require("path"), {pathToFileURL}=
   await snap('home',width);
   await page.click('.start',{timeout:3000});
   await page.waitForSelector('#detail dl',{timeout:3000});
+  async function checkNote(id,endpoint){
+   await page.click('[data-api="'+id+'"]');
+   assert.equal(await page.innerText('#endpoint'),endpoint);
+   await page.click('#api button');
+   assert.equal(await page.locator('dialog').isVisible(),false);
+  }
   await snap('map',width);
+  await checkNote('01','GET /api/stores');
+  await checkNote('02','GET /api/nearby');
   for(const [s,n] of [['B',6],['C',3],['A',4]]){
    await page.locator('.pin[data-site='+s+']').click({timeout:2200});
    assert.equal(await page.locator('.dot.near').count(),n);
@@ -26,6 +34,8 @@ const { chromium }=require("playwright"), path=require("path"), {pathToFileURL}=
   }
   await page.click('#zoom');await page.click('#choices [data-site=C]');assert((await page.innerText('#detail')).includes('超预算'));
   await page.click('#zoom');await page.click('.compare');await page.waitForSelector('.winner');
+  await checkNote('03','POST /api/report');
+  assert((await page.innerText('#insight')).includes('2,000'));
   await snap('result',width);await page.click('summary');await snap('rules',width);
   if(width===1366 && process.env.PRINT==='yes')await page.pdf({path:path.join(base,'GeoSite-report.pdf'),printBackground:true,preferCSSPageSize:true});
   let [file]=await Promise.all([page.waitForEvent('download',{timeout:3000}),page.click('a[download]')]);

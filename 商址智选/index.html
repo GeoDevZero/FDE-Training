@@ -48,22 +48,28 @@
   <div id="choices" aria-label="候选铺位" role="group"></div>
   <div class="mapbox" aria-label="五道口模拟商圈，点击标记切换铺位">
    <div id="plane"><img src="streets.svg" alt="" draggable="false"><div id="ring"><span>500 米</span></div><div id="dots"></div><div id="markers"></div></div>
-   <div class="mapnote">模拟街区示意图</div>
+   <button class="tag" data-api="02" aria-label="接口 02 周边门店查询">02</button><div class="mapnote">模拟街区示意图</div>
    <button id="zoom" type="button">放大选区</button>
   </div>
   <div class="panel" id="detail" aria-live="polite"></div>
   <a class="primary compare" href="#result">对比三间店铺<svg><use href="#arrow"/></svg></a>
  </div>
- <p class="hint">选择铺位或点击地图标记，查看周边 500 米内的咖啡店。距离均为直线距离。</p>
+ <p class="hint">点击橙色编号查看拟接入的后端接口。距离均为直线距离。</p>
 </section>
 <section id="result" class="wrap page" hidden>
  <div class="kicker"><i></i>北京五道口 · 咖啡店选址</div>
  <div class="heading"><h1>铺位对比</h1><span>月租预算 <b>20,000 元</b></span></div>
  <div class="summary"><div id="comparison"></div><div id="recommendation"></div></div>
+ <p id="insight" class="insight"></p>
  <details id="rules"><summary>评分规则与各项数据</summary><div id="breakdown"></div></details>
- <div class="actions"><a href="#map" class="secondary"><svg><use href="#arrow"/></svg>返回地图</a><a class="primary" href="GeoSite-report.pdf" download="商址智选-五道口铺位对比报告.pdf"><svg><use href="#down"/></svg>下载对比报告</a></div>
+ <div class="actions"><a href="#map" class="secondary"><svg><use href="#arrow"/></svg>返回地图</a><div class="download"><a class="primary" href="GeoSite-report.pdf" download="商址智选-五道口铺位对比报告.pdf"><svg><use href="#down"/></svg>下载对比报告</a><button class="tag" data-api="03" aria-label="接口 03 个性化报告">03</button></div></div>
  <div class="printNote">实地考察建议</div><p class="printNote">优先核对铺位租约、门前分时段客流与实际步行路线，再决定是否承租。</p>
 </section>
 </main>
+<dialog id="api" aria-labelledby="apiTitle">
+ <form method="dialog"><button aria-label="关闭说明">×</button></form>
+ <small>后端接口规划 · 尚未接入</small>
+ <h2 id="apiTitle"></h2><code id="endpoint"></code><p id="apiText"></p>
+</dialog>
 <footer>模拟数据 · 仅供演示</footer>
 </body></html>
